@@ -464,6 +464,8 @@ html:has(.menu[open]) { overflow: hidden; }
 .foot__cols a { text-decoration: none; white-space: nowrap; }
 @media (hover: hover) { .foot__cols a:hover { color: var(--color-on-teal); } }
 .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-xl); padding-top: var(--space-lg); font-size: var(--text-xs); }
+.foot__credit { color: var(--color-on-teal-2); opacity: 0.75; text-decoration: none; }
+@media (hover: hover) { .foot__credit:hover { opacity: 1; color: var(--color-on-teal); } }
 @media (max-width: 60rem) { .foot__brand, .foot__cols { grid-column: 1 / -1; } }
 @media (max-width: 30rem) { .foot__cols { grid-template-columns: minmax(0, 1fr); } }
 

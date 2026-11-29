@@ -55,7 +55,12 @@ export function Footer() {
         </div>
         <div className="foot__base">
           <p>© 2025–2026 {studio.name}, Ahmedabad</p>
-          <p>Photography for illustration, via Unsplash.</p>
+          <p>
+            Photography for illustration, via Unsplash.{" "}
+            <a className="foot__credit" href="https://d3tech.agency" target="_blank" rel="noopener">
+              Created by d3tech.agency
+            </a>
+          </p>
         </div>
       </div>
     </footer>
