@@ -54,7 +54,7 @@ export default function BlogIndex() {
         </p>
         <div className="journal__intro">
           <p>
-            Each guide opens with a short answer and ends with the questions people ask us most. Where a guide quotes prices or
+            Each guide opens with a short answer and ends with common questions. Where a guide quotes prices or
             facts about other firms, it links to where they came from, so you can check them yourself. The photographs are stock
             images used for illustration, not the studio’s projects.
           </p>
