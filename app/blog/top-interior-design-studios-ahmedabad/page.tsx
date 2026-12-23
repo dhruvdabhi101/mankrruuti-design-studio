@@ -34,11 +34,13 @@ type Entry = {
   knownFor: string;
   bestFor: string;
   body: string;
-  link: { href: string; label: string };
+  // The studio's own website, when it has a working one. Used in the ItemList schema.
+  site?: string;
+  links: { href: string; label: string }[];
 };
 
-// Facts for entries 2–10 come from each firm's published profiles and press features, linked from
-// each entry. Re-check them before updating the post.
+// Facts for entries 2–10 come from each firm's own website, or from the press and directory pages linked from the
+// entry when the website doesn't say. Last checked 23 December 2026. Re-open every link before updating the post.
 const studios: Entry[] = [
   {
     name: studio.name,
@@ -46,120 +48,143 @@ const studios: Entry[] = [
     since: "2025",
     led: "Studio team, Hathijan",
     knownFor: "Interiors, curtains, blinds and custom sofas planned and made by one studio",
-    bestFor: "Flats and bungalows in east and south Ahmedabad; homeowners who want design and soft furnishings under one roof",
+    bestFor: "2BHK and 3BHK flats and bungalows in east and south Ahmedabad, when you want design and soft furnishings from one place",
     body:
-      "Mankrruuti Design Studio opened on 30 April 2025 near Hathijan Circle, opposite SK Cinema. It plans complete homes and single rooms in 3D, checks every layout against vastu, and makes curtains, zebra and roller blinds, sofas and upholstery to measure — so the fabric on the sofa and the drape at the window are chosen together, in the studio, by hand. That makes it a practical choice for homeowners in Hathijan, Vatva, Narol, Isanpur, Ramol, Maninagar and CTM who would otherwise juggle a designer, a curtain shop and a sofa maker.",
-    link: { href: "/interior-designer-ahmedabad", label: "See the studio’s interior design service" },
+      "Mankrruuti Design Studio opened on 30 April 2025 near Hathijan Circle, opposite SK Cinema. It plans complete homes and single rooms in 3D, checks every layout against vastu, designs modular kitchens and wardrobes, and makes curtains, zebra and roller blinds, sofas and upholstery to measure. The fabric on the sofa and the drape at the window are chosen together, by hand, in the studio. That suits homeowners in Hathijan, Vatva, Narol, Isanpur, Ramol, Maninagar, CTM and Vastral who would otherwise deal with a designer, a curtain shop and a sofa maker separately. It is also the studio that publishes this list.",
+    links: [{ href: "/interior-designer-ahmedabad", label: "Interior design for flats and bungalows with the studio" }],
   },
   {
     name: "Designers’ Circle",
-    area: "Ambli",
+    area: "Iscon Road, Ambli",
     since: "1987",
     led: "Rajesh Sheth, principal architect",
-    knownFor: "Interior architecture across residential, corporate and hospitality projects",
-    bestFor: "Large, bespoke homes where interiors and architecture are handled together",
+    knownFor: "Architecture, interiors and landscape",
+    bestFor: "Large homes where the architecture, interiors and garden are handled by one practice",
     body:
-      "One of the longest-running interior architecture practices in the city, Designers’ Circle has worked from Ahmedabad since 1987. Led by architect Rajesh Sheth, it takes on bespoke residential, commercial, hospitality and landscape work, including large private homes elsewhere in Gujarat.",
-    link: { href: "https://buildofy.com/architects-interior-design-firms-india/designers-circle-ahmedabad", label: "Designers’ Circle profile on Buildofy" },
+      "Designers’ Circle lists architecture, interiors and landscape as its services, with apartment and commercial projects in its portfolio, and works from Binori B-Square 2 on Iscon Road, Ambli. Its Buildofy profile gives 1987 as the year it was established and names Rajesh Sheth as principal architect.",
+    site: "https://designerscircle.co.in/",
+    links: [
+      { href: "https://designerscircle.co.in/", label: "designerscircle.co.in" },
+      { href: "https://buildofy.com/architects-interior-design-firms-india/designers-circle-ahmedabad", label: "Profile on Buildofy" },
+    ],
   },
   {
     name: "The Grid Architects",
-    area: "Ahmedabad",
+    area: "Near Gujarat High Court",
     since: "2002",
     led: "Snehal Suthar and Bhadri Suthar, co-founders",
-    knownFor: "Earthy, biophilic homes and award-listed villas",
-    bestFor: "Clients who want a calm, nature-led home and are building from the ground up",
+    knownFor: "Calm, nature-led architecture and interiors",
+    bestFor: "Clients building a new home who want architecture and interiors designed together",
     body:
-      "Co-founded by Snehal Suthar (architecture) and Bhadri Suthar (interior design), The Grid Architects is known for simple, earth-connected work. Its vaulted terracotta Tarang arts space was covered by Dezeen, and residences such as Nirmay Villa and Enso were listed in The Plan Award 2025.",
-    link: { href: "https://www.dezeen.com/2023/08/20/vaulted-tarang-arts-space-the-grid-architects/amp/", label: "Tarang by The Grid Architects on Dezeen" },
+      "Founded in 2002 by Snehal Suthar, who trained in sustainable architecture, and interior designer Bhadri Suthar, The Grid Architects works from Ganesh Meridian, opposite the Gujarat High Court. Its awards page lists THE PLAN Awards for 2023, 2024 and 2025 and the World Architecture Festival for 2023 to 2025.",
+    site: "https://www.thegrid-arch.com/",
+    links: [{ href: "https://www.thegrid-arch.com/awards", label: "Awards on thegrid-arch.com" }],
   },
   {
     name: "Workshop Inc.",
     area: "Ahmedabad",
-    since: "—",
-    led: "Varun Shah and Keta Shah, principal designers",
-    knownFor: "Homes that mix contemporary and traditional Indian design; Japandi apartments",
+    since: "Not stated",
+    led: "Varun Shah and Keta Shah, principal architects",
+    knownFor: "Homes that mix contemporary and traditional Indian design; a Japandi apartment",
     bestFor: "Design-led apartments and family homes with a strong point of view",
     body:
-      "Workshop Inc. works across architecture, interiors and exhibition design. Elle Decor India has featured its 5,500 sq ft Ahmedabad family home with black Italian marble and brass inlay, and its 2,500 sq ft Japandi “Quietude” apartment. The practice won a Bronze at the A’ Design Award and a Commendation for Best Young Practice at the YAF Awards 2022.",
-    link: { href: "https://elledecor.in/ahmedabad-home-by-workshop-inc/", label: "Workshop Inc.’s Ahmedabad home in Elle Decor India" },
+      "Elle Decor India featured Workshop Inc.’s 5,500 sq ft family home on the outskirts of Ahmedabad, finished in Italian marble with brass detailing. The Architect’s Diary covered its 2,500 sq ft Quietude Residence, built around a Japandi palette. The practice’s own website was not loading when we checked in December 2026, so these details come from that press coverage.",
+    links: [
+      { href: "https://elledecor.in/ahmedabad-home-by-workshop-inc/", label: "Ahmedabad home in Elle Decor India" },
+      { href: "https://thearchitectsdiary.com/this-2500-sq-ft-home-breathes-tranquility-where-every-element-whispers-and-every-space-stands-out-workshop-inc", label: "Quietude Residence in The Architect’s Diary" },
+    ],
   },
   {
     name: "VPA Architects",
-    area: "Ahmedabad",
+    area: "Gota",
     since: "1994",
-    led: "Vipul Patel, founder; with Ronak, Jinal and Naiya Patel",
-    knownFor: "Architecture, interiors, landscape and product design for high-end homes",
-    bestFor: "Bungalows where the house, interiors and garden are designed as one",
+    led: "Vipul Patel, founder; principals Ronak, Naiya and Jinal Patel",
+    knownFor: "Residential, housing, commercial and hospitality architecture with interiors",
+    bestFor: "Bungalows and new houses designed from the ground up",
     body:
-      "Founded by Vipul Patel in 1994, VPA Architects (Vipul Patel Architects) covers architecture, interiors, landscape and product design. Its Ahmedabad bungalows have appeared in Society Interiors, and its Casa Velo de Ladrillo house is published on ArchDaily.",
-    link: { href: "https://www.archdaily.com/es/office/vpa-architects", label: "VPA Architects on ArchDaily" },
+      "Founded by architect Vipul Patel in 1994 and now led by principals Ronak, Naiya and Jinal Patel, VPA Architects works from a studio on Eulogia Hotel Lane in Gota. Its publications page lists ArchDaily features of several houses, including The Brick Veil House in Ahmedabad, as well as coverage in Society Interiors.",
+    site: "https://vpaarchitects.in/",
+    links: [
+      { href: "https://vpaarchitects.in/publication", label: "Publications on vpaarchitects.in" },
+      { href: "https://www.archdaily.com/1042004/the-brick-veil-house-vpa-architects", label: "The Brick Veil House on ArchDaily" },
+    ],
   },
   {
     name: "Purn Interiors",
     area: "Satellite",
-    since: "—",
-    led: "Saurabh Jain, founder",
-    knownFor: "Engineer-led turnkey interiors for 3BHK and 4BHK flats, bungalows and offices",
-    bestFor: "Buyers who want one contract from design to handover",
+    since: "2014",
+    led: "Saurabh Jain, founder and civil engineer",
+    knownFor: "Turnkey interiors for 3BHK and 4BHK flats, bungalows, offices and hospitality",
+    bestFor: "Buyers who want one team from design to handover",
     body:
-      "Purn Interiors is a turnkey firm led by civil engineer Saurabh Jain, with its head office at Unicus Shyamal in Satellite. It handles full residential fit-outs for 3BHK and 4BHK flats, bungalows and villas, as well as corporate and IT offices.",
-    link: { href: "https://purninteriors.com", label: "purninteriors.com" },
+      "Purn Interiors is a turnkey firm led by civil engineer Saurabh Jain, with an office at Unicus, near Shyamal Cross Road in Satellite. Its site lists 3BHK and 4BHK flats, duplexes, bungalows and villas, corporate and IT offices, and commercial work including cafés, clinics and hotels, with design, civil, electrical and carpentry handled by one team.",
+    site: "https://purninteriors.com",
+    links: [{ href: "https://purninteriors.com", label: "purninteriors.com" }],
   },
   {
     name: "Architects At Work",
-    area: "Bopal",
+    area: "Ambli–Bopal",
     since: "2013",
     led: "Ar. Shweta Pandya and Ar. Krishna Patel",
-    knownFor: "Architecture, interiors, landscape and turnkey execution under one team",
+    knownFor: "Architecture, interiors, landscape, urban planning and turnkey execution",
     bestFor: "Homeowners in Bopal, South Bopal and Shela who want a nearby full-service firm",
     body:
-      "Founded in 2013 and based at Aarohi Verve near Ambli–Bopal Cross Road, Architects At Work is an interdisciplinary studio led by architects Shweta Pandya and Krishna Patel. It runs projects from first drawings through turnkey execution, including landscape.",
-    link: { href: "https://www.architectsatwork.in", label: "architectsatwork.in" },
+      "Founded in 2013 and based at Aarohi Verve near Ambli–Bopal Cross Road, Architects At Work is led by architects Shweta Pandya and Krishna Patel. It runs projects from first drawings through turnkey execution, and also lists landscape and urban planning.",
+    site: "https://www.architectsatwork.in",
+    links: [{ href: "https://www.architectsatwork.in", label: "architectsatwork.in" }],
   },
   {
     name: "Amogh Designs",
     area: "Ahmedabad",
-    since: "—",
-    led: "Pankti Shah, founder; with Shalvi Shah",
-    knownFor: "Contemporary residential interiors and boutique retail",
-    bestFor: "Apartments that need clean, functional layouts with a contemporary finish",
+    since: "Not stated",
+    led: "Pankti Shah and Shalvi Shah, founders",
+    knownFor: "Residential, office, retail and hospitality interiors",
+    bestFor: "Apartments and small retail spaces that need clean, functional layouts",
     body:
-      "Amogh Architecture and Interior was founded by Pankti Shah, who designs with her sister Shalvi Shah. Alongside contemporary homes, the pair designed the Vaisselle tableware store in Ahmedabad, featured in Insite magazine.",
-    link: { href: "https://react.magzter.com/stories/Home/Insite/Vaisselle-Beyond-Luxury", label: "Vaisselle by Amogh in Insite magazine" },
+      "Amogh Architecture and Interior was founded by sisters Pankti Shah and Shalvi Shah. Its projects include Vaisselle, an 850 sq ft fine tableware and crockery store in Ahmedabad covered by The Architect’s Diary. We found no website for the practice; it shares its work on Instagram.",
+    links: [
+      { href: "https://thearchitectsdiary.com/vaisselle-art-retail-store-amogh-architecture-and-interior", label: "Vaisselle in The Architect’s Diary" },
+      { href: "https://thearchitectsdiary.com/tadstories-with-ar-pankti-shah-and-shalvi-shah-amogh-designs", label: "Interview with the founders" },
+    ],
   },
   {
     name: "Malvi Gajjar Architect",
     area: "Thaltej–Shilaj Road",
     since: "2000",
     led: "Malvi Gajjar",
-    knownFor: "Architecture and interiors for residential and commercial clients",
+    knownFor: "Villas, bungalows and large flats, plus cafés, restaurants and offices",
     bestFor: "Homes and small offices in west Ahmedabad (Thaltej, Shilaj, Bodakdev)",
     body:
-      "Working since 2000 from Thaltej–Shilaj Road, Malvi Gajjar’s practice takes on both residential and commercial architecture and interiors, from bungalows to office fit-outs.",
-    link: { href: "https://www.re-thinkingthefuture.com/architect/malvi-gajjar-designs/", label: "Malvi Gajjar Designs on RTF" },
+      "Working since 2000 from Zion Prime on Thaltej–Shilaj Road, Malvi Gajjar’s practice designs architecture and interiors for villas, bungalows, 4BHK and NRI homes, as well as cafés, restaurants and corporate offices, and takes on turnkey projects.",
+    site: "https://www.malvigajjar.com/",
+    links: [{ href: "https://www.malvigajjar.com/", label: "malvigajjar.com" }],
   },
   {
     name: "DSSPM Architects & Interior Designers",
-    area: "Ahmedabad",
-    since: "c. 2000",
-    led: "Devang Shah, founder",
+    area: "Iscon Cross Road, SG Highway",
+    since: "Not stated",
+    led: "Ar. Devang Shah, founder",
     knownFor: "Hotels, luxury homes and corporate offices",
-    bestFor: "Large luxury residences and hospitality projects",
+    bestFor: "Hotels, large luxury residences and institutional projects",
     body:
-      "Founded by Devang Shah, DSSPM is an architecture and interior design firm with around 25 years of practice. Its portfolio leans toward hotels, luxury homes and corporate offices.",
-    link: { href: "https://issuu.com/devangshaharchitect", label: "DSSPM portfolio on Issuu" },
+      "Founded by architect Devang Shah, DSSPM describes itself as having 25 years’ experience. Its key projects include The Grand Eulogia and Eulogia Inn hotels and KP Villa in Deesa, and it works from Shivalik Shilp at Iscon Cross Road.",
+    site: "https://dsspm.com/",
+    links: [{ href: "https://dsspm.com/", label: "dsspm.com" }],
   },
 ];
 
 const faqs: Faq[] = [
   {
     q: "Who is the best interior designer in Ahmedabad?",
-    a: "There is no single best — it depends on your home and budget. For design and soft furnishings from one studio in east Ahmedabad, start with Mankrruuti Design Studio in Hathijan. For large bespoke bungalows, look at long-running practices such as Designers’ Circle or VPA Architects.",
+    a: "There is no single best; it depends on your home, your area and your budget. For design plus curtains and sofas from one studio in east Ahmedabad, Mankrruuti Design Studio in Hathijan (which publishes this list). For a new bungalow designed with its architecture, practices such as VPA Architects, The Grid Architects or Malvi Gajjar Architect. For turnkey flat interiors, Purn Interiors or Architects At Work.",
   },
   {
     q: "How do I choose an interior designer in Ahmedabad?",
     a: "Shortlist three studios near you, look at finished homes rather than renders, ask for an itemised quote, check who manages the site day to day, and confirm whether curtains, sofas and modular furniture are made in-house or bought in.",
+  },
+  {
+    q: "Which Ahmedabad interior designers work on hotels and offices?",
+    a: "Among the studios on this list, DSSPM lists hotels such as The Grand Eulogia, Purn Interiors lists corporate and IT offices, cafés, clinics and hotels, and Malvi Gajjar Architect lists cafés, restaurants and corporate offices. Check each portfolio for projects like yours.",
   },
   {
     q: "Do Ahmedabad interior designers plan according to vastu?",
@@ -171,7 +196,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Which interior designer is near Hathijan, Vatva or Maninagar?",
-    a: "Mankrruuti Design Studio is at 07, Radhe Parisar, opposite SK Cinema, near Hathijan Circle, Ahmedabad 382445, and works across Hathijan, Vatva, Narol, Isanpur, Ramol, Maninagar and CTM.",
+    a: `Mankrruuti Design Studio is at 07, Radhe Parisar, opposite SK Cinema, near Hathijan Circle, Ahmedabad 382445, and works across ${studio.nearbyAreas.join(", ")}.`,
   },
 ];
 
@@ -220,7 +245,8 @@ export default function Page() {
                 "@type": "HomeAndConstructionBusiness",
                 name: s.name,
                 address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
-                subjectOf: s.link.href,
+                ...(s.site ? { url: s.site } : {}),
+                subjectOf: s.links[0].href,
               },
       })),
     },
@@ -256,17 +282,20 @@ export default function Page() {
           <section className="post__answer" aria-labelledby="answer-title">
             <h2 id="answer-title">The short answer</h2>
             <p>
-              The top interior design studios in Ahmedabad in 2026 are Mankrruuti Design Studio (Hathijan), Designers’ Circle,
-              The Grid Architects, Workshop Inc., VPA Architects, Purn Interiors, Architects At Work, Amogh Designs, Malvi Gajjar
-              Architect and DSSPM. Pick by location, the kind of home you have, and whether you want design only or a single
-              studio that also makes your curtains and sofas.
+              There is no single best interior designer in Ahmedabad: the right one depends on your home, your part of the city
+              and whether you want design only or a studio that also makes your curtains and sofas. Ten worth shortlisting in
+              2026 are Mankrruuti Design Studio (Hathijan, which publishes this list), Designers’ Circle, The Grid Architects,
+              Workshop Inc., VPA Architects, Purn Interiors, Architects At Work, Amogh Designs, Malvi Gajjar Architect and DSSPM.
+              For new bungalows, look first at the architecture-led practices; for turnkey flat interiors, Purn Interiors or
+              Architects At Work; for hotels and offices, DSSPM.
             </p>
           </section>
 
           <p className="post__note">
-            <strong>A note on this list.</strong> This journal is published by {studio.name}, so we’ve put ourselves first and
-            said so. Studios 2–10 are in no particular order. Every fact about them comes from their own profiles or published
-            press, linked from each entry; no one paid to be included.
+            <strong>Who wrote this list.</strong> This journal is published by {studio.name}, one of the ten studios below. We
+            put ourselves first and say so here. Studios 2–10 are in no particular order, none of them paid or was asked to be
+            included, and every fact about them comes from their own website or from the press and directory pages linked from
+            each entry.
           </p>
 
           <section aria-labelledby="glance-title">
@@ -279,6 +308,7 @@ export default function Page() {
                     <th scope="col">Studio</th>
                     <th scope="col">Based in</th>
                     <th scope="col">Since</th>
+                    <th scope="col">Known for</th>
                     <th scope="col">Best for</th>
                   </tr>
                 </thead>
@@ -289,6 +319,7 @@ export default function Page() {
                       <th scope="row"><a href={`#studio-${i + 1}`}>{s.name}</a></th>
                       <td>{s.area}</td>
                       <td>{s.since}</td>
+                      <td>{s.knownFor}</td>
                       <td>{s.bestFor}</td>
                     </tr>
                   ))}
@@ -309,11 +340,15 @@ export default function Page() {
                   <div><dt>Best for</dt><dd>{s.bestFor}</dd></div>
                 </dl>
                 <p>{s.body}</p>
-                {s.link.href.startsWith("/") ? (
-                  <Link className="link link--brass" href={s.link.href}>{s.link.label}</Link>
-                ) : (
-                  <a className="link link--brass" href={s.link.href} target="_blank" rel="noopener">{s.link.label}</a>
-                )}
+                <ul className="post__links">
+                  {s.links.map((l) =>
+                    l.href.startsWith("/") ? (
+                      <li key={l.href}><Link className="link link--brass" href={l.href}>{l.label}</Link></li>
+                    ) : (
+                      <li key={l.href}><a className="link link--brass" href={l.href} target="_blank" rel="noopener">{l.label}</a></li>
+                    ),
+                  )}
+                </ul>
               </li>
             ))}
           </ol>
@@ -337,11 +372,15 @@ export default function Page() {
           <section aria-labelledby="cost-title">
             <h2 id="cost-title">How much does interior design cost in Ahmedabad?</h2>
             <p>
-              It depends on the size of the home, how much carpentry is involved, and the materials you choose — a curtains-and-sofa
-              refresh and a full 3BHK fit-out are different projects. Ask every studio for an itemised quote after a site visit,
-              compare them line by line, and be wary of a single lump-sum figure. At {studio.name}, you can{" "}
-              <a href={bookVisitLink} target="_blank" rel="noopener">book a home visit on WhatsApp</a> and get an itemised quote
-              for a full home, or send photos and rough room sizes for curtains and sofas.
+              It depends on the size of the home, how much carpentry is involved and the materials you choose. A curtains-and-sofa
+              refresh and a full 3BHK fit-out are different projects, and published estimates for the same flat size differ by
+              several times because they cover different work. Our{" "}
+              <Link href="/blog/interior-design-cost-2bhk-3bhk-ahmedabad">guide to 2BHK and 3BHK interior costs in Ahmedabad</Link>{" "}
+              sets the published ranges side by side with what each includes. Ask every studio for an itemised quote after a site
+              visit and compare them line by line. At {studio.name}, you can{" "}
+              <a href={bookVisitLink} target="_blank" rel="noopener">book a home visit on WhatsApp</a> for an itemised quote on a
+              full home, or send photos and rough room sizes for curtains and sofas. See{" "}
+              <Link href="/interior-designer-ahmedabad">how the studio plans 2BHK, 3BHK and bungalow interiors</Link>.
             </p>
           </section>
 
@@ -349,9 +388,10 @@ export default function Page() {
             <h2 id="method-title">How we chose these studios</h2>
             <p>
               We looked for Ahmedabad studios that design homes, not only commercial space; that have a public portfolio or press
-              coverage we could check; and that between them cover the city — east and south (Hathijan, Maninagar), central, and
-              west (Satellite, Bopal, Ambli, Thaltej). We left out national online platforms and studios we couldn’t verify.
-              Facts were checked in October 2026 and will be updated as studios change.
+              coverage we could check; and that between them cover the city: east and south (Hathijan, Maninagar), central, and
+              west (Satellite, Bopal, Ambli, Thaltej, Gota). We left out national online platforms and studios we couldn’t verify.
+              Facts were first checked in October 2026 and re-checked against each studio’s own website, or the linked press where
+              the website was unavailable or silent, on 23 December 2026. Claims we could no longer confirm were removed.
             </p>
           </section>
         </div>
