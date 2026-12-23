@@ -99,14 +99,35 @@ Add the website link and the same description to each. Keep a simple spreadsheet
 
 ## Step 6 — Content that answers what Ahmedabad homeowners search for (monthly)
 
-The journal (`/blog`) now includes the studio shortlist plus guides to planning 2BHK/3BHK interiors, choosing curtains versus blinds, and buying a custom sofa. Add one useful post a month. To add one: add an entry to `lib/posts.ts` (it feeds the journal index, sitemap, related service links and llms.txt), then create `app/blog/<slug>/page.tsx` using a recent guide as the template. Use `postMetadata` and `JournalPost` from `components/JournalPost.tsx` for canonical metadata, article schema, visible FAQs and related links. Set `serviceSlug` to the relevant service page, use accurate publication/update dates, and update the `/blog` modification date in `app/sitemap.ts` when the index changes. Re-check the facts in the top-10 post every few months and bump its `updated` date. Good topics:
+The journal (`/blog`) now includes the studio shortlist plus guides to planning 2BHK/3BHK interiors, choosing curtains versus blinds, and buying a custom sofa. Add one useful post a month. To add one: add an entry to `lib/posts.ts` with a `topic` (it decides the group on the journal index; it also feeds the sitemap, related service links and llms.txt), then create `app/blog/<slug>/page.tsx` using a recent guide as the template. Use `postMetadata` and `JournalPost` from `components/JournalPost.tsx` for canonical metadata, article schema, visible FAQs and related links. Set `serviceSlug` to the relevant service page, use accurate publication/update dates, and update the `/blog` modification date in `app/sitemap.ts` when the index changes. Re-check the facts in the top-10 post every few months and bump its `updated` date. Good topics:
 
 - *Vastu tips for a 2BHK or 3BHK flat in Ahmedabad* (vastu is a strong local search)
 - *Best curtain fabrics for Ahmedabad summers* (heat, dust, west-facing rooms)
-- *Interior design cost guide for a 2BHK/3BHK in Ahmedabad*, with honest ranges
+- ~~*Interior design cost guide for a 2BHK/3BHK in Ahmedabad*~~ Published 23 Dec 2026 (see below). Re-check its four source pages every few months.
 - *Project pages*, one per finished home: area, flat size, before/after photos, what was made, and a client quote. These are the most persuasive pages a design studio can have, and each one ranks for its locality ("interior design Vastral 3BHK").
 
 Consider Gujarati versions of the home page and the curtains page later. Fewer competitors write in Gujarati.
+
+### December 2026 update
+
+Search Console (22 Sep to 22 Dec 2026) showed 39 clicks from 1,231 impressions. The Top 10 post earned 11 clicks from 607 impressions. The main searches ("interior designer in ahmedabad", "best interior designer in ahmedabad", "interior design company in ahmedabad", and 2BHK, 3BHK, bungalow, modular bedroom and modular living room variants) sat around positions 50 to 70. `/blog` was "Discovered, currently not indexed". Changes made:
+
+- **`/interior-designer-ahmedabad`** grew from about 550 to about 1,200 words. It now covers how 2BHK, 3BHK and bungalow projects differ, modular kitchens, wardrobes, bedrooms and living rooms, what an itemised quote should contain, and the areas served (from `studio.nearbyAreas`). The sections are optional data on the service (`sections` and `areas` in `lib/services.ts`), so the other service pages are unchanged. Each service also has an `updated` date that feeds the sitemap.
+- **Page titles:** the inner-page template is now `%s | Mankrruuti Design Studio`, without a second "Ahmedabad". Titles are 42 to 65 characters long.
+- **Top 10 post:** every studio re-checked against its own website on 23 Dec 2026. Dead links were replaced (Issuu, Magzter), and claims that could no longer be confirmed were removed (a 2025 award listing, two design awards, some disciplines). The opening answer now says who each kind of studio suits. The table has a "Known for" column. The disclosure that the studio wrote the list is stated plainly near the top, and the cost section links to the new cost guide and the service page. Re-check it again by March 2027.
+- **New guide:** `/blog/interior-design-cost-2bhk-3bhk-ahmedabad`. It sets published Ahmedabad ranges from Livspace (2 pages), HomeLane and DesignCafe side by side with the scope and date each gives, explains why they differ, and shows how to get comparable quotes. No prices are attributed to the studio. If the studio ever wants to publish its own typical ranges, they belong on this page, clearly labelled.
+- **`/blog`** has a real introduction, posts grouped by topic (`topics` in `lib/posts.ts`) with a service link per group, and a note that photos are stock. The home page has a "From the journal" link list, and service pages link to "All journal guides".
+- After deploying, request indexing in Search Console for `/blog`, `/interior-designer-ahmedabad`, the Top 10 post and the new cost guide, and resubmit the sitemap.
+
+### What only the studio can do
+
+The website can't fix these. They are what moves rankings for the main Ahmedabad searches now:
+
+1. **Real project photos.** Replace the Unsplash placeholders (still labelled in the footer and on `/blog`) with photos of finished homes, each with honest alt text naming the room, flat type and area. Until then, no page presents a stock photo as the studio's work.
+2. **Project pages.** One page per finished home (area, flat size, what was made, before/after, a client quote with permission). These are the strongest evidence for "2BHK/3BHK/bungalow interior designer" searches.
+3. **Google reviews**, steadily, as in Step 3, and replies to each one.
+4. **Google Business Profile:** categories, services (add *Modular kitchen*, *Modular wardrobes*, *Interior design for 2BHK/3BHK*), photos every week, and the same NAP as the site.
+5. **Facts only the studio knows:** opening hours, team names, years of experience, typical timelines and price ranges. Add them to `lib/site.ts` or the pages only once the owner confirms them.
 
 ## Step 7 — Earn local links and mentions (ongoing)
 
