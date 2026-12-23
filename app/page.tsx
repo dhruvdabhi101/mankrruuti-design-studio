@@ -5,6 +5,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { RoomsRail, type Room } from "@/components/RoomsRail";
 import { MailIcon, PhoneIcon, PinIcon, InstagramIcon } from "@/components/Icons";
 import { studio, bookVisitLink, faqJsonLd, jsonLdScript, type Faq } from "@/lib/site";
+import { posts } from "@/lib/posts";
 
 import studioSketches from "@/assets/photos/studio-sketches.jpg";
 import livingCurvedSofa from "@/assets/photos/living-curved-sofa.jpg";
@@ -181,6 +182,16 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <nav className="related wrap" aria-labelledby="journal-title">
+        <h2 id="journal-title">From the journal: guides for Ahmedabad homes</h2>
+        <ul>
+          {posts.map((p) => (
+            <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>
+          ))}
+          <li><Link href="/blog">All journal guides</Link></li>
+        </ul>
+      </nav>
 
       <section className="faq" aria-labelledby="faq-title">
         <div className="wrap faq__grid">
