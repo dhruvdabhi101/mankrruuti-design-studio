@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import type { Faq } from "./site";
+import { studio, type Faq } from "./site";
 
 import livingCurvedSofa from "@/assets/photos/living-curved-sofa.jpg";
 import livingDusk from "@/assets/photos/living-dusk.jpg";
@@ -27,8 +27,21 @@ import handloomMarket from "@/assets/photos/handloom-market.jpg";
 
 export type Photo = { src: StaticImageData; alt: string; note: string };
 
+// Optional long-form sections, rendered between "what's included" and the closing note.
+// "compare" lays items out side by side; "list" uses the same row style as the includes list.
+export type ServiceSection = {
+  id: string;
+  title: string;
+  intro: string;
+  layout: "compare" | "list";
+  items: { name: string; body: string }[];
+  link?: { href: string; label: string };
+};
+
 export type Service = {
   slug: string;
+  // Last meaningful content change, used by the sitemap.
+  updated: string;
   nav: string;
   metaTitle: string;
   metaDescription: string;
@@ -40,6 +53,9 @@ export type Service = {
   gallery: { label: string; src: StaticImageData; alt: string }[];
   includesTitle: string;
   includes: { name: string; body: string }[];
+  sections?: ServiceSection[];
+  // Shows the localities in studio.nearbyAreas under this title and intro.
+  areas?: { title: string; intro: string; outro: string };
   closing: { title: string; body: string };
   faqs: Faq[];
 };
@@ -47,13 +63,14 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "interior-designer-ahmedabad",
+    updated: "2026-12-23",
     nav: "Interior design",
     metaTitle: "Interior Designer in Ahmedabad",
     metaDescription:
-      "Home interior design in Ahmedabad by Mankrruuti Design Studio, Hathijan. Space planning, 3D visualisation, vastu-based layouts and turnkey execution for flats and bungalows.",
+      "Interior designer in Ahmedabad for 2BHK and 3BHK flats and bungalows: 3D plans, vastu layouts, modular kitchens, wardrobes and turnkey work from Hathijan.",
     h1: "Interior designer in Ahmedabad",
     lede:
-      "Complete homes and single rooms for flats, bungalows and offices across Ahmedabad — planned in 3D, checked against vastu, and run from our studio in Hathijan.",
+      "Complete homes and single rooms for 2BHK and 3BHK flats, bungalows and offices across Ahmedabad. Planned in 3D, checked against vastu, and run from our studio in Hathijan.",
     hero: {
       src: livingCurvedSofa,
       alt: "Sunlit living room with a curved cream sofa, round wooden side tables and a framed portrait drawing",
@@ -81,12 +98,74 @@ export const services: Service[] = [
     includes: [
       { name: "Site visit & measurements", body: "We measure every room and listen to how the house is used before drawing anything." },
       { name: "Space planning", body: "Furniture layouts, circulation and storage worked out on plan, room by room." },
-      { name: "3D visualisation", body: "See each room in 3D — layout, finishes and colour — and change it while changes are free." },
+      { name: "3D visualisation", body: "See each room in 3D, with its layout, finishes and colour, and change it while changes are free." },
       { name: "Vastu-aligned layouts", body: "Entrances, beds, desks and seating placed with vastu in mind, with honest notes where a layout limits it." },
       { name: "Materials & lighting", body: "Laminates, veneers, fabrics, paint and lights chosen together in the studio." },
       { name: "Modular units", body: "Kitchens, wardrobes, TV units and storage designed to fit the walls you actually have." },
       { name: "Turnkey execution", body: "We run the vendors and the site, then install curtains and furniture and hand over a finished home." },
     ],
+    sections: [
+      {
+        id: "homes",
+        title: "2BHK, 3BHK and bungalow interiors: how the projects differ",
+        intro:
+          "Every project starts the same way: we measure, plan the layout, show the rooms in 3D and agree an itemised quote before work starts. What changes with the type of home is where the planning effort goes.",
+        layout: "compare",
+        items: [
+          {
+            name: "2BHK flats",
+            body: "Space is the constraint. Most of the work is storage that doesn’t crowd the rooms: wardrobes that open fully with the bed in place, a TV unit that leaves wall for the curtains to stack, and a second bedroom that often has to work as a study or guest room too. Kitchens tend to be compact, so we fix the appliance sizes before drawing a single cabinet.",
+          },
+          {
+            name: "3BHK flats",
+            body: "More rooms means more decisions to keep consistent. We plan the whole flat as one scheme, so wardrobes, finishes and curtains belong together, then agree which rooms are done first if you want to work in stages. The third bedroom is usually the one whose use changes most: a parents’ room, a study or a guest room.",
+          },
+          {
+            name: "Bungalows",
+            body: "A bungalow adds stairs, more and larger windows, and edges such as verandahs and terraces. We plan floor by floor, look at how light and heat come in through bigger openings, and choose window treatments with that in mind. There is usually more freedom in where rooms and furniture go, so vastu preferences can shape the plan from the start.",
+          },
+        ],
+        link: { href: "/blog/2bhk-3bhk-interior-planning-ahmedabad", label: "Room-by-room planning checklist for 2BHK and 3BHK flats" },
+      },
+      {
+        id: "modular",
+        title: "Modular kitchens, wardrobes, bedrooms and living rooms",
+        intro:
+          "Modular units are drawn to the measured size of your walls and shown in the same 3D views as the rest of the room, so you can see how they sit beside the bed, the sofa and the curtains before anything is ordered.",
+        layout: "list",
+        items: [
+          { name: "Modular kitchen", body: "Planned around the hob, chimney, refrigerator and sink you will actually use, with everyday utensils stored close to where they are needed." },
+          { name: "Wardrobes", body: "The inside is set by what you store: hanging clothes, folded clothes and luggage. Sliding or hinged shutters are chosen by the space in front of the wardrobe." },
+          { name: "Modular bedroom", body: "Wardrobe, bedside storage, dresser or study desk planned as one set around the bed, with switches and sockets marked before the headboard goes up." },
+          { name: "Modular living room", body: "TV unit, display or crockery storage and shoe storage sized to the wall, drawn together with the sofa, curtains and lighting." },
+          { name: "Pooja and entrance units", body: "Pooja units and entrance storage planned around your routine, with vastu in mind." },
+        ],
+        link: { href: "/custom-sofa-ahmedabad", label: "Sofas made to fit the living room" },
+      },
+      {
+        id: "quote",
+        title: "What your interior design quote should contain",
+        intro:
+          "After the site visit we share an itemised quote, room by room, with a written schedule. Whichever studio you choose, a quote you can compare fairly should show:",
+        layout: "list",
+        items: [
+          { name: "Rooms and units", body: "Every room, and every unit in it, with its size." },
+          { name: "Materials by name", body: "The board, the surface finish, the edges that show, and the internal fittings used in each unit." },
+          { name: "Hardware", body: "Hinges, drawer channels and handles, so two quotes for the same wardrobe can be compared." },
+          { name: "Soft furnishings", body: "Curtains, blinds and sofas listed separately from the carpentry." },
+          { name: "Design work", body: "The drawings and 3D views included, and how many rounds of changes." },
+          { name: "Site work", body: "Electrical, false ceiling, painting and civil changes, each marked as included or excluded." },
+          { name: "Extras and taxes", body: "Supervision, delivery, installation, disposal of debris and tax, stated plainly." },
+          { name: "Payments and changes", body: "Payment stages tied to work completed, and how a change is priced and approved in writing." },
+        ],
+        link: { href: "/blog/interior-design-cost-2bhk-3bhk-ahmedabad", label: "What published 2BHK and 3BHK cost ranges in Ahmedabad include" },
+      },
+    ],
+    areas: {
+      title: "Areas we serve in Ahmedabad",
+      intro: "The studio is near Hathijan Circle, opposite SK Cinema. We work on homes across Ahmedabad, most often in:",
+      outro: "Elsewhere in the city? Send your location on WhatsApp when you book a visit.",
+    },
     closing: {
       title: "One studio from drawing to handover",
       body: "The same people who draw your plan choose the fabric, check the carpentry and hang the curtains. Nothing is lost between a designer, a contractor and a furnishing shop.",
@@ -95,11 +174,15 @@ export const services: Service[] = [
       { q: "How much does interior design cost in Ahmedabad?", a: "It depends on the size of the home and the finishes you choose. After a site visit we share an itemised quote, room by room, so you can decide what to do now and what can wait." },
       { q: "Do you take on a single room, or only full homes?", a: "Both. A bedroom, a living room or a kitchen on its own is welcome, as is a complete flat or bungalow." },
       { q: "Do you design according to vastu?", a: "Yes. Vastu is part of the first layout, not an afterthought. Where a flat’s structure makes a vastu rule impossible, we explain the options plainly." },
+      { q: "Do you design 2BHK and 3BHK flats as well as bungalows?", a: "Yes. Flats of every size and bungalows, as a complete home or one room at a time. The process is the same; what changes is where the planning effort goes." },
+      { q: "Do you make modular bedrooms and living rooms?", a: "Yes. Kitchens, wardrobes, TV units and storage are designed to fit your walls and shown in 3D with the rest of the room before anything is made." },
+      { q: "Which parts of Ahmedabad do you work in?", a: `Homes across Ahmedabad, most often in ${studio.nearbyAreas.slice(0, -1).join(", ")} and ${studio.nearbyAreas.at(-1)}. The studio is near Hathijan Circle, opposite SK Cinema.` },
       { q: "How long does a full home take?", a: "It depends on the scope, the carpentry and material lead times. You get a written schedule with the quote, before any work starts." },
     ],
   },
   {
     slug: "curtains-blinds-ahmedabad",
+    updated: "2026-11-07",
     nav: "Curtains & blinds",
     metaTitle: "Custom Curtains & Blinds in Ahmedabad",
     metaDescription:
@@ -150,6 +233,7 @@ export const services: Service[] = [
   },
   {
     slug: "custom-sofa-ahmedabad",
+    updated: "2026-11-07",
     nav: "Sofas & upholstery",
     metaTitle: "Custom Sofas & Upholstery in Ahmedabad",
     metaDescription:

@@ -95,6 +95,43 @@ export function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {s.sections?.map((sec, n) => (
+        <section key={sec.id} id={sec.id} className={`guide${n % 2 ? "" : " guide--tint"}`} aria-labelledby={`${sec.id}-title`}>
+          <div className="wrap">
+            <div className="guide__head">
+              <h2 id={`${sec.id}-title`}>{sec.title}</h2>
+              <p>{sec.intro}</p>
+            </div>
+            <ul className={sec.layout === "compare" ? "guide__compare" : "includes__list guide__list"}>
+              {sec.items.map((i) => (
+                <li key={i.name}>
+                  <h3>{i.name}</h3>
+                  <p>{i.body}</p>
+                </li>
+              ))}
+            </ul>
+            {sec.link && (
+              <Link className="link link--brass guide__link" href={sec.link.href}>{sec.link.label}</Link>
+            )}
+          </div>
+        </section>
+      ))}
+
+      {s.areas && (
+        <section className="guide" aria-labelledby="areas-title">
+          <div className="wrap">
+            <div className="guide__head">
+              <h2 id="areas-title">{s.areas.title}</h2>
+              <p>{s.areas.intro}</p>
+            </div>
+            <ul className="guide__areas">
+              {studio.nearbyAreas.map((a) => <li key={a}>{a}</li>)}
+            </ul>
+            <p className="guide__outro">{s.areas.outro}</p>
+          </div>
+        </section>
+      )}
+
       <section className="closing" aria-labelledby="closing-title">
         <div className="wrap">
           <div className="closing__text">
@@ -135,6 +172,7 @@ export function ServicePage({ slug }: { slug: string }) {
             </li>
           ))}
           <li><Link href="/#visit">Visit the studio</Link></li>
+          <li><Link href="/blog">All journal guides</Link></li>
           {posts.filter((p) => p.serviceSlug === slug).map((p) => (
             <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>
           ))}
