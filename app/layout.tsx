@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Mankrruuti Design Studio | Interior Designer in Hathijan, Ahmedabad",
-    template: "%s | Mankrruuti Design Studio, Ahmedabad",
+    template: "%s | Mankrruuti Design Studio",
   },
   description:
     "Interior design studio in Hathijan, Ahmedabad. Home interiors planned in 3D and with vastu, custom curtains and blinds, sofas and upholstery. Call +91 97230 83636.",
